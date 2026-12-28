@@ -67,7 +67,7 @@ jobs:
           core_version: '2.3.1'
           fail_on_error: true
           card: ${{ matrix.card }}
-          options: '${{ matrix.options }}&theme=material-palenight'
+          options: '${{ matrix.options }}&theme=default'
           path: ${{ matrix.stem }}-light.svg
 
       - name: Generate Dark ${{ matrix.label }}
