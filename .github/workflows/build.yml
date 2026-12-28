@@ -52,8 +52,8 @@ jobs:
           - label: Star Card
             artifact: star
             stem: star
-            card: ''
-            options: 'username=${{ github.repository_owner }}&show_icons=true&count_private=true&line_height=28&hide_border=true&card_width=450&include_all_commits=true&role=owner,collaborator&exclude_repo=github-readme-stats&locale=cn'
+            card: stats
+            options: 'username=${{ github.repository_owner }}&show_icons=true&line_height=28&hide_border=true&card_width=450&include_all_commits=true&role=owner,collaborator&exclude_repo=github-readme-stats&locale=cn'
           - label: Language Card
             artifact: language
             stem: top-langs
@@ -61,17 +61,21 @@ jobs:
             options: 'username=${{ github.repository_owner }}&layout=compact&langs_count=10&hide_border=true&role=owner,collaborator&locale=cn'
     steps:
       - name: Generate Light ${{ matrix.label }}
-        uses: Zo-Bro-23/grs-action@main
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ github.token }}
+          core_version: '2.3.1'
+          fail_on_error: true
           card: ${{ matrix.card }}
           options: '${{ matrix.options }}&theme=material-palenight'
           path: ${{ matrix.stem }}-light.svg
 
       - name: Generate Dark ${{ matrix.label }}
-        uses: Zo-Bro-23/grs-action@main
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ github.token }}
+          core_version: '2.3.1'
+          fail_on_error: true
           card: ${{ matrix.card }}
           options: '${{ matrix.options }}&theme=omni'
           path: ${{ matrix.stem }}-dark.svg
